@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Swipe That Paper</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="papers.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 36 36" aria-hidden="true">
+        <path fill="#ed602f" d="M1 8 22 1l8 25-21 7z"/>
+        <path fill="#22251e" d="M12 5h22v29H12z"/>
+        <path stroke="#fffcf4" stroke-width="2" d="M17 12h12M17 17h12M17 22h7"/>
+      </svg>
+      Swipe That Paper
+    </div>
+    <div id="progress"></div>
+  </header>
+  <main>
+    <article>
+      <div class="meta"><strong id="domain"></strong><span id="year"></span><span>1 min read</span></div>
+      <h1 tabindex="-1"></h1>
+      <img id="illustration" alt="" width="640" height="154">
+      <div id="summary"></div>
+      <aside>
+        <div id="basis"></div>
+        <a target="_blank" rel="noopener noreferrer"><span id="title"></span> ↗</a>
+        <div id="citation"></div>
+      </aside>
+    </article>
+    <section hidden>
+      <h2 tabindex="-1">You’re caught up.</h2>
+      <p id="result"></p>
+      <p>Restarting or refreshing clears your choices.</p>
+      <button id="restart">Start over</button>
+    </section>
+  </main>
+  <footer>
+    <div class="actions">
+      <button id="dislike"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>Dislike</button>
+      <button id="like"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3.6 12.6C-1.6 7.1 6 0 11 5.1L12 6.2 13 5.1C18 0 25.6 7.1 20.4 12.6Z"/></svg>Like</button>
+    </div>
+  </footer>
+</body>
+</html>

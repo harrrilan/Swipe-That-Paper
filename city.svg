@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 154">
+<path fill="#f2dfbd" d="M0 0h640v154H0z"/>
+<circle cx="227" cy="70" r="53" fill="#f07c42"/>
+<path fill="#d79d6e" d="M0 82h71V52h42v47h85V83h99v21h109V76h61V52h58v46h115v56H0Z"/>
+<g fill="#894d38">
+<path id="tower" d="M298 127V50h-4v-7h4v-4q-8-8 6-21 14 13 6 21v4h4v7h-4v77z"/>
+<use href="#tower" x="94"/>
+<path fill-rule="evenodd" d="M300 154V63H404V154H382V123Q382 108 352 87Q322 108 322 123V154Z"/>
+<path d="M0 119h92V86h62v32h59V96h46v58H0M427 154V93h60v28h55V80h76v18h22v56Z"/>
+</g>
+<path fill="#293e38" d="M0 132h108v22H0M160 154v-25h144v25M389 154v-17h82v17M500 154v-34h105v-13h35v47Z"/>
+<path stroke="#f2dfbd" stroke-width="12" stroke-dasharray="8 11" d="M112 102h32M310 74h83M556 95h48M438 107h40M521 137h60"/>
+</svg>
