@@ -1,10 +1,10 @@
 # Swipe That Paper
 
-**Status** — The static Discover prototype is complete. Open [index.html](index.html) in a local browser. No installation, server or account is needed. The three illustrated papers live in [papers.js](papers.js).
+**Phase 2 complete.** Open [index.html](index.html) for a quick preview. For a stable local browser address, run `python3 -m http.server 8000 --bind 127.0.0.1` in this folder and visit [localhost:8000](http://localhost:8000). No build or login is needed.
 
-Like and Dislike advance one paper at a time. The last screen shows how many papers you liked. Restarting or refreshing clears all choices. The Liked screen, persistent storage and swipe gestures are planned.
+Discover loads 12 papers from Supabase. Like and Dislike save your decision in this browser before advancing. Liked papers slide right and disliked papers slide left. Reduced Motion skips the animation. Returning to the same address resumes at the first unread paper. At the end, resetting history requires confirmation.
 
-Tested in Chrome at 320, 390 and 1280 pixels wide. A physical iPhone Safari check is still outstanding.
+History stays with the browser and site address. Opening the file directly, using localhost and visiting a future hosted site can each give you separate histories. Clearing site data can erase them. Test on iPhone Safari before relying on it for long-term reading.
 
 A personal website for discovering scientific questions across disciplines. The first test is whether a few minutes on the phone leave you curious enough to open a paper you would never have searched for.
 
@@ -20,7 +20,7 @@ The [original project brief](VISION.md) explains why the feed spans disciplines.
 
 Resume with the first unread card after reopening Safari. When the batch runs out, offer a link to Liked. Likes and dislikes never influence which subjects appear next.
 
-## Preparing the first 12-paper batch
+## Preparing another batch
 
 1. Run the [selection prompt](prompts/select.txt) with search available. Set N to 12 and append the titles and DOIs already in the database. Aim for at least six fields, a mix of older and recent work, and at least one null or inconclusive result.
 2. Check each citation, publication status and any retraction notice against the publisher or a reliable index. Replace duplicates, unverifiable papers and retractions.
@@ -35,33 +35,27 @@ The selection prompt returns a list of citations. For each verified paper, copy 
 
 | Prompt output | What goes into Supabase |
 | --- | --- |
-| Verified citation | Keep the original title and publication URL separate from the generated headline. Leave missing DOIs empty. |
+| Verified citation | Keep the original title and publication URL separate from the generated headline. Use a lowercase DOI as the stable identifier. The current catalog requires one. |
 | `insufficient_information` | If true, try a fuller source or leave the paper out of the feed. |
 | `headline` and narrative fields | Keep `summary` as an ordered array of `{ heading, text }` sections. |
-| `source_basis` | Record `abstract` or `full_text` and put the URL of the material actually used in `source_url`. |
+| `source_basis` | Record `abstract` or `full_text` and link to the source in `url`. |
 
 Before importing, read the card alongside the source. Check that a reader can tell what the researchers observed, what they inferred and what remains uncertain. A null result can make an excellent card if the evidence and its limits are clear.
 
-## Smallest build
+## Where data lives
 
-Use plain HTML, CSS and JavaScript with the Supabase JS client. Host the static site over HTTPS on Vercel and open its URL in iPhone Safari.
-
-Use one Supabase Auth account for yourself. Disable public signups. Enable [Row Level Security](https://supabase.com/docs/guides/database/postgres/row-level-security) and restrict reads and decision updates to your account ID. Use only a [publishable key](https://supabase.com/docs/guides/api/api-keys) in the browser. Import papers through the dashboard.
-
-One `papers` table is enough for one reader.
-
-| Purpose | Columns |
-| --- | --- |
-| Feed order | `id` (increasing integer) |
-| Citation | `title`, `authors`, `year`, `journal`, `domain`, `publication_type`, `doi` (unique when present), `url` (unique) |
-| Reading | `headline`, `summary`, `source_basis`, `source_url` |
-| Decision | `status` (unread, liked or disliked), `decided_at` |
-
-Fetch unread rows by ID. On Like or Dislike, update the decision and timestamp. Advance only once the write succeeds. If it fails, keep the card visible and offer retry.
+- [Supabase](https://supabase.com/dashboard/project/xrixmbhkcwgcubvwygdg) holds the public catalog. [schema.sql](supabase/schema.sql) records the existing table and read-only policy. Only put public paper content there. The app uses the REST API with a publishable key in [config.js](config.js). Keep all secret keys out of the app.
+- [papers.js](papers.js) is a snapshot of the first 12 cards used if the catalog request fails. The page indicates when it uses this copy. The website itself must still load.
+- Browser localStorage stores `swipe-that-paper:history:v1`, keyed by DOI. Each value has `status` (liked or disliked) and `decided_at` (UTC timestamp). Missing entries are unread. Decisions never leave the browser.
 
 ## Build in order
 
-1. **Complete** — Static Discover page with three real summaries, source links, Like and Dislike. Check the layout on an iPhone before adding gestures.
-2. Connect Supabase, import the batch and add Liked. Verify that signed-out visitors cannot read or change papers.
-3. Add horizontal swipes. In Safari, check that scrolling and tapping links never trigger a decision, and that reopening the site preserves progress.
-4. Read through the batch. If the cards feel repetitive, adjust selection. If the science feels thin, compare the summaries with their sources. Automate batch preparation only once you're happy with what you're reading and refilling the feed becomes a chore.
+1. **Complete** — Discover with illustrations, five conversational headings and Like/Dislike buttons.
+2. **Complete** — Public read-only Supabase catalog and local history. Verified all 12 cards, refresh, two tabs, reset, failed writes and catalog fallback in Chrome at 320, 390 and 1280 pixels. Physical iPhone Safari testing is outstanding.
+3. **Next** — Liked screen, most recent first. Reopen the summary or follow its citation without changing progress.
+4. Add horizontal swipes and HTTPS hosting. Check scrolling, links and reopening in iPhone Safari.
+5. Automate curation only if manual batches become a chore.
+
+## Later
+
+Keep DOI and publication links stable. When sign-in becomes useful, offer to import local choices into private per-user records. For semi-automatic PDF saving, offer an accessible PDF when available so the reader can save it to iCloud Drive from Safari. Keep the publication link when a PDF is unavailable. Both features are deferred.

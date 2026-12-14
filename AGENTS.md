@@ -4,13 +4,13 @@
 
 Read [README.md](README.md) for the plan. Check the existing code and follow the user's current request. For open-ended implementation work, start with the first unfinished step under “Build in order”.
 
-## First milestone
+## Current scope
 
-Build a static Discover page with plain HTML, CSS and JavaScript. Use three verified papers from different fields and keep the cards in a local data file. Add Like and Dislike buttons that advance through the cards. In-memory decisions are enough for this prototype.
+Phase 2 is complete. Follow the README roadmap. Keep the catalog publicly readable and read-only for clients. Decisions stay in localStorage keyed by DOI. Preserve existing decisions and timestamps when changing the feed.
 
-Check at phone width that the text is readable, vertical scrolling works, each source link opens the correct paper, each button advances exactly one card, and the last card leads to a clear end state. Report whether you tested on an actual iPhone or used a browser preview.
+Keep future sign-in and semi-automatic PDF saving in mind. Preserve stable DOIs and original paper links. Defer both features until requested. Never place private decisions or credentials in the public catalog.
 
-Leave Supabase, Liked, swipe gestures and automation for their respective roadmap steps.
+Use GPT-6.3 Astra for review as requested by the user. Check the phone layout, controls and progress after refresh. Report whether you tested on an actual iPhone or used a browser preview.
 
 ## When working on content
 

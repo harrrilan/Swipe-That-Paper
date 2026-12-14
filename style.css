@@ -13,7 +13,7 @@ main { padding:clamp(24px,4vw,38px) 0 calc(120px + env(safe-area-inset-bottom)) 
 .meta strong { color:var(--accent); font-size:12px; text-transform:uppercase; letter-spacing:1.25px }
 .meta span:before { content:'·'; margin:0 9px }
 h1,h2 { font:normal clamp(34px,6vw,50px)/1.06 Georgia,serif; letter-spacing:-.04em; margin:14px 0 22px; outline:none; text-wrap:balance }
-img { width:100%; height:auto; display:block; margin-bottom:22px; border-radius:6px }
+img:not([hidden]) { width:100%; height:auto; display:block; margin-bottom:22px; border-radius:6px }
 p { font-size:clamp(17px,2vw,19px); line-height:1.58; margin:0 0 1em }
 aside { padding-top:18px; border-top:1px solid var(--line) }
 a { display:block; margin:7px 0; font:bold 19px/1.32 Georgia,serif; color:inherit; text-decoration-color:#c56a43; text-underline-offset:4px }
@@ -27,3 +27,5 @@ button:active { opacity:.7 }
 section { margin-top:12vh }
 
 #summary h2 { font:700 15px/1.4 -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif; letter-spacing:normal; color:var(--accent); margin:0 0 4px }
+#notice { color:var(--accent); font-size:14px; margin-bottom:16px }
+body { overflow-x: clip }
